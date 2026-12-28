@@ -2,6 +2,8 @@
 
 My personal portfolio: work, projects, skills and resume.
 
+**Live site:** https://gourav-pradhan.vercel.app
+
 Built with React, TypeScript, Vite, Tailwind CSS and Three.js.
 
 ## Run it
