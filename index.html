@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon-g.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Gourav Pradhan, Data Science Engineer at Ambient Scientific in Bangalore, building audio and sensor models for edge AI chips. A portfolio you explore by gradient descent." />
+    <meta name="theme-color" content="#f7f6f9" />
+    <script>
+      // Set before the first paint, so a dark page never flashes white. See src/lib/theme.ts.
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('theme')
+        } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0c0c0e'
+      })()
+    </script>
+    <title>Gourav Pradhan, Data Science Engineer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

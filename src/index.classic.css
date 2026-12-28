@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+/* Geist 1.800 — official webfonts from vercel.com/font (OFL-1.1, see assets/fonts/OFL.txt) */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/Geist-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/Geist-Italic-Variable.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+
+  /* Drop Tailwind's default palette so only the tokens below are usable. */
+  --color-*: initial;
+
+  --color-background: #09090b;
+  --color-surface: #111113;
+  --color-border: #27272a;
+
+  --color-primary: #fafafa;
+  --color-secondary: #a1a1aa;
+
+  --color-accent: #22d3ee;
+  --color-accent-glow: #67e8f9;
+
+  /* Syntax highlighting for the hero code card only. A code block needs more
+     hues than the monochrome palette provides; these are GitHub Dark's, kept
+     namespaced so they can't leak into the rest of the UI. */
+  --color-code-text: #c9d1d9;
+  --color-code-keyword: #ff7b72;
+  --color-code-fn: #d2a8ff;
+  --color-code-class: #7ee787;
+  --color-code-string: #a5d6ff;
+  --color-code-number: #79c0ff;
+  --color-code-comment: #8b949e;
+  --color-code-self: #ffa657;
+
+  /* Window chrome dots. */
+  --color-dot-red: #ff5f57;
+  --color-dot-amber: #febc2e;
+  --color-dot-green: #28c840;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* `step-end` gives a hard on/off blink; easing would read as a pulse. */
+  --animate-caret: caret-blink 1s step-end infinite;
+}
+
+@keyframes caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Dark-only project: this also makes native scrollbars and form
+       controls render dark, so there is no light-mode variant anywhere. */
+    color-scheme: dark;
+    background-color: var(--color-background);
+  }
+
+  /* Tailwind v4 defaults `border` to currentColor; use the Border token. */
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+
+  body {
+    @apply bg-background text-secondary font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-primary;
+  }
+
+  ::selection {
+    @apply bg-accent text-background;
+  }
+
+  :focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+
+  /* Scrollable-but-chromeless: used by the nav links on narrow screens. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Set by <CustomCursor> only on fine-pointer, motion-allowing devices, so
+     the native cursor is never hidden anywhere the follower isn't drawn. */
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none;
+  }
+}

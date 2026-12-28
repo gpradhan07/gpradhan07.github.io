@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#09090B" />
+  <rect
+    x="0.75"
+    y="0.75"
+    width="62.5"
+    height="62.5"
+    rx="13.25"
+    fill="none"
+    stroke="#27272A"
+    stroke-width="1.5"
+  />
+  <g
+    fill="none"
+    stroke="#22D3EE"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- avatar -->
+    <circle cx="17.5" cy="17.5" r="4.5" />
+    <path d="M11.5 29.5a6 6 0 0 1 12 0" />
+    <!-- name / title lines -->
+    <path d="M29 15h14" />
+    <path d="M29 23h11" />
+    <!-- divider -->
+    <path d="M11 37h42" />
+    <!-- list rows -->
+    <path d="M20 44h33" />
+    <path d="M20 51h26" />
+  </g>
+  <g fill="#22D3EE">
+    <rect x="11" y="42.25" width="3.5" height="3.5" rx="1" />
+    <rect x="11" y="49.25" width="3.5" height="3.5" rx="1" />
+  </g>
+</svg>
