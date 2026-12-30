@@ -6,8 +6,8 @@ export const MISSION = CODE_CARD.mission
 
 /** The About text: who you are, in two short paragraphs. */
 export const INTRO = [
-  'I’m Gourav, a data science engineer in Bangalore. I build deep learning models that hear speech and recognise movement, and get them running on a chip small enough for a battery-powered device.',
-  'So far I have built six speech and motion models on my own, plus the mobile app that shows their results live. I also work with large language models, data and web apps.',
+  'I am a Data Science Engineer based in Bangalore with 3+ years of experience in Edge AI. I design and train deep learning models for speech and motion recognition, and optimise them to run on low-power chips in battery-powered devices.',
+  'I have independently built six of these models, along with the mobile app that shows their results live. I also work with large language models, data pipelines and web applications.',
 ]
 
 /** Typed one after another behind "I ..." on the first screen. Keep them short. */
@@ -22,12 +22,12 @@ export const BUILDS = [
   'make mobile apps with live results',
 ]
 
-/** What you do, one line each. */
-export const WHAT_I_DO = [
-  ['Audio models', 'Wake words, speech intent and voice activity detection.'],
-  ['Motion models', 'Gestures, human activity and falls, read from motion sensors.'],
-  ['Edge deployment', 'Models tested live on the chip, from a quiet room to a noisy one.'],
-  ['Data and LLMs', 'Data pipelines, embeddings and transformers, with web and mobile apps on top.'],
+/** How you work, step by step. What you build is told in other sections, so it is not repeated here. */
+export const HOW_I_WORK = [
+  ['Prepare', 'Every model starts with its recordings. I prepare the microphone and motion data before any training begins.'],
+  ['Train', 'I tune each network for accuracy, size and speed together, because a small device needs all three.'],
+  ['Verify', 'I compare desktop and hardware results side by side for every version, so any loss is caught early.'],
+  ['Deliver', 'I support partners through proofs of concept, with the models running on real hardware.'],
 ] as const
 
 export const FACTS = [
@@ -47,6 +47,8 @@ export const FACTS = [
 
 export const JOB = {
   role: 'Data Science Engineer L2',
+  /** The line under the company on the small resume sheet. */
+  areas: 'Speech and audio AI, motion recognition, on-device deployment, data and LLM applications',
   company: 'Ambient Scientific',
   /** The company's mark, in public/. */
   logo: '/ambient-scientific-mark.svg',
@@ -98,19 +100,16 @@ export type Sense = 'audio' | 'sensor'
 export const SENSES: {
   id: Sense
   label: string
-  title: string
   results: string[]
 }[] = [
   {
     id: 'audio',
     label: 'Audio',
-    title: 'Wake word, speech intent, voice activity',
     results: ['Wake word', 'Speech intent', 'Voice detected'],
   },
   {
     id: 'sensor',
     label: 'Sensor',
-    title: 'Gestures, human activity, falls',
     results: ['Gesture', 'Activity', 'Fall'],
   },
 ]
@@ -118,8 +117,8 @@ export const SENSES: {
 /**
  * Accuracy in percent, from the Ambient Scientific model zoo (read 28 Dec 2026).
  * `accuracy` is the zoo's own figure and `note` says what it measures. `chip` is
- * for the same model running live on GPX10 Pro. Leave null until measured. A
- * column appears on the site as soon as one of its figures is filled in.
+ * for the same model running live on GPX10 Pro. Leave null until measured;
+ * it then appears on that model's card.
  */
 export const REPORT: {
   sense: Sense
@@ -137,8 +136,8 @@ export const REPORT: {
     model: 'Wake word',
     accuracy: 95.7,
     chip: null,
-    note: 'Recall in a quiet room',
-    facts: '115 KB, 0.45 false alarms an hour',
+    note: 'Wake words caught in a quiet room',
+    facts: 'Only 115 KB, yet it needs no cloud',
   },
   {
     sense: 'audio',
@@ -171,14 +170,14 @@ export const REPORT: {
     accuracy: 99.4,
     chip: null,
     note: 'Accuracy over 7 activities',
-    facts: '25 KB, 99.36% in INT8 and 99.39% before',
+    facts: '25 KB, stays as accurate in INT8',
   },
   {
     sense: 'sensor',
     model: 'Fall detection',
     accuracy: 95,
     chip: null,
-    note: 'Staged falls found, tested on the device',
+    note: 'Falls detected in tests on the device',
   },
 ]
 
@@ -186,7 +185,7 @@ export const REPORT: {
 export const LIVE_TEST =
   'Tested live on GPX10 Pro in a quiet room, in a working office and with background noise.'
 
-/** The company's mobile app, shown under Experience. Fill in `url` to add a link. */
+/** The company's mobile app, shown under Experience right after the models. Fill in `url` to add a link. */
 export const APP = {
   name: 'NuraSync',
   where: 'Mobile app on Google Play and the App Store',
@@ -194,21 +193,85 @@ export const APP = {
     'I build the app that shows these models working live. It connects to the board over Bluetooth, gives each AI feature its own screen and updates the board’s firmware wirelessly.',
   tools: ['React Native', 'Kotlin', 'Swift', 'Bluetooth'],
   url: '',
+  /** Real screens of the app, in public/, 540 by 1173. The middle one is shown larger. */
+  screens: [
+    {
+      src: '/nurasync/gesture.jpg',
+      caption: 'Gestures',
+      alt: 'The gesture screen: a hand is waving, recognised as Waving Hand with 94%.',
+    },
+    {
+      src: '/nurasync/activity.jpg',
+      caption: 'Activity',
+      alt: 'The activity screen: a running figure, with Running as the current activity and 34 steps counted.',
+    },
+    {
+      src: '/nurasync/update.jpg',
+      caption: 'Wireless update',
+      alt: 'The update screen: new firmware is 64% written to the board over Bluetooth.',
+    },
+  ],
 }
 
 /**
  * Your own projects, not company work. Until a project has a `url` it is marked
- * "Coming soon"; adding one turns the name into a link. Add results only once
+ * "Coming soon"; adding one gives it its own row with buttons. Add results only once
  * they have been measured.
  */
-export const PROJECTS: { name: string; where?: string; summary: string; tools?: string[]; url?: string }[] = [
+export const PROJECTS: {
+  name: string
+  where?: string
+  summary: string
+  tools?: string[]
+  /** One measured result. */
+  result?: string
+  url?: string
+  /** The public repository. */
+  code?: string
+  /** Files in public/, 1600 by 1000, in the order they are shown. */
+  pictures?: { src: string; alt: string; caption: string }[]
+}[] = [
   {
     name: 'Datasheet Assistant',
-    where: 'LLM with RAG',
+    where: 'LLM application with retrieval-augmented generation (RAG)',
     summary:
-      'Ask a question about a long chip datasheet and get the answer with its page number. If the answer is not there, it says so instead of guessing.',
-    tools: ['Embeddings', 'PostgreSQL', 'Next.js'],
-    url: '',
+      'Helps engineers find specifications in long chip datasheets. It retrieves the relevant passages, generates a concise answer and highlights the source in the PDF. Each number is verified against the document before it is shown, and questions the datasheet does not cover are reported as not found.',
+    result: '93% accuracy on 250 test questions',
+    tools: ['Gemini', 'Python', 'Next.js', 'TypeScript', 'PostgreSQL'],
+    url: 'https://datasheet-assistant-ten.vercel.app',
+    code: 'https://github.com/gpradhan07/datasheet-assistant',
+    pictures: [
+      {
+        src: '/projects/datasheet-assistant/start.jpg',
+        caption: 'Drop a PDF to start',
+        alt: 'Start page with the heading “Ask any chip datasheet”, a box to drop a PDF and five example chips.',
+      },
+      {
+        src: '/projects/datasheet-assistant/answer.jpg',
+        caption: 'The answer, with its line marked',
+        alt: 'The question “What is the I2C address when SDO is connected to GND?” is answered with 0x76, and the matching line on page 32 of the BME280 datasheet is marked in yellow.',
+      },
+      {
+        src: '/projects/datasheet-assistant/not-found.jpg',
+        caption: 'No guessing when it isn’t there',
+        alt: 'The question “Does it have an Ethernet interface?” gets the reply “Not found in this datasheet”.',
+      },
+      {
+        src: '/projects/datasheet-assistant/private.jpg',
+        caption: 'Private mode sends nothing to AI',
+        alt: 'Private is on. The supply voltage is shown as 2.3 V minimum, 3.3 V typical and 5.5 V maximum, and its table row is marked in the PDF.',
+      },
+      {
+        src: '/projects/datasheet-assistant/reading.jpg',
+        caption: 'Ask while it is still reading',
+        alt: 'The DS3231 datasheet is open next to a question box, with a bar that says “Reading page 18 of 20. You can already ask.”',
+      },
+      {
+        src: '/projects/datasheet-assistant/phone.jpg',
+        caption: 'Works on a phone too',
+        alt: 'The app on a phone, answering that the DS3231 is accurate to ±2 ppm from 0 to 40 °C, from page 1.',
+      },
+    ],
   },
   {
     name: 'Pocket Assistant',
@@ -280,25 +343,33 @@ export const SKILLS: { group: string; items: string[]; resume?: string[] }[] = [
   },
   {
     group: 'LLMs',
-    items: ['Transformers', 'Attention', 'Tokenization', 'Vectorization', 'Embeddings', 'Hugging Face'],
+    items: ['RAG', 'Transformers', 'Embeddings', 'Hugging Face', 'LLM evaluation'],
   },
   {
     group: 'Data',
-    items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn', 'Dashboards', 'Kaggle'],
+    items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'Matplotlib', 'Seaborn', 'Dashboards'],
   },
   {
-    group: 'Frontend',
-    items: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', '3D design'],
+    group: 'Databases',
+    resume: ['PostgreSQL', 'MySQL'],
+    items: ['SQL', 'PostgreSQL', 'MySQL', 'pgvector'],
   },
   {
-    group: 'Backend',
-    items: ['MySQL', 'PostgreSQL', 'SQL', 'Node.js', 'REST APIs', 'Git', 'GitHub'],
+    group: 'Web',
+    items: ['Next.js', 'React', 'JavaScript', 'HTML, Tailwind CSS', 'TypeScript', 'Node.js', 'REST APIs', '3D design'],
   },
   {
     group: 'Mobile',
     items: ['React Native', 'Kotlin', 'Swift', 'Bluetooth'],
   },
+  {
+    group: 'Tools',
+    items: ['Git', 'GitHub', 'Kaggle', 'Vercel'],
+  },
 ]
+
+/** Shown under the skills. Move a name into SKILLS once you have built something with it. */
+export const EXPLORING = ['AI agents', 'MCP', 'LoRA fine-tuning', 'On-device LLMs']
 
 /** Leave a value empty to hide that link. */
 export const CONTACT = {

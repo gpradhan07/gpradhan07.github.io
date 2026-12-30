@@ -21,11 +21,11 @@ import { rgb } from '@/lib/viridis'
 
 /** The size of an open card. In the stack every layer is smaller. */
 const W = 4.3
-const H = 2.75
+const H = 3.05
 const THICK = 0.14
 const REST = 0.62
-/** Layers sit closer when there are more of them, so the stack keeps its height. */
-const GAP = Math.min(0.46, 2 / (SKILLS.length - 1))
+/** The space between layers, for a stack of this height at most. */
+const gapFor = (height: number) => Math.min(0.6, height / (SKILLS.length - 1))
 const FOV = 22
 /** How far the stack is tipped towards the viewer, and turned. */
 const TIP = 0.5
@@ -78,7 +78,7 @@ function write(texture: CanvasTexture, index: number) {
   const second = Math.max(2.14, 0.26 + 0.18 + widest + 0.2)
   items.forEach((name, i) => {
     const x = i >= rows ? second : 0.26
-    const y = 1.2 + (i % rows) * 0.41
+    const y = 1.26 + (i % rows) * 0.48
     ctx.beginPath()
     ctx.arc(x + 0.045, y - 0.075, 0.04, 0, Math.PI * 2)
     ctx.fill()
@@ -105,8 +105,8 @@ function World({ active, onSelect, onNext, labels, reduced }: Props) {
 
   // Side by side on wide screens; the open card sits below the stack on tall ones.
   const view = useMemo(() => {
-    const wide = size.width / size.height > 1.7
-    const names = size.width < 640 ? 112 : wide ? 128 : 140
+    const wide = size.width / size.height > 1.35
+    const names = size.width < 640 ? 124 : wide ? 172 : 140
     // The stack is a little smaller on tall screens, which leaves more for the card.
     const rest = wide ? REST : 0.53
     const stack = rest * 5.5
@@ -114,8 +114,8 @@ function World({ active, onSelect, onNext, labels, reduced }: Props) {
     const gap = 0.7
     const across = stack + gap + W
     const unit = wide
-      ? Math.min(size.height / 3.75, (size.width - names - 14) / across)
-      : Math.min(size.height / 6.3, (size.width - 24) / (W + 0.3), (size.width - names - 20) / stack)
+      ? Math.min(size.height / 5, (size.width - names - 14) / across)
+      : Math.min(size.height / 7.2, (size.width - 24) / (W + 0.3), (size.width - names - 20) / stack)
     // On wide screens the stack keeps to the left edge and the card to the right.
     const half = size.width / unit / 2
     const spare = Math.max(0, half * 2 - (names + 14) / unit - across)
@@ -126,11 +126,12 @@ function World({ active, onSelect, onNext, labels, reduced }: Props) {
     const left = names / unit - half + Math.max(0, spare - 1.2) / 2
     return {
       rest,
+      layerGap: gapFor(wide ? 3.64 : 2.6),
       distance,
-      stack: wide ? new Vector3(left + stack / 2, 0, 0) : new Vector3(names / unit / 2, 1.65, 0),
+      stack: wide ? new Vector3(left + stack / 2, 0, 0) : new Vector3(names / unit / 2, 1.9, 0),
       card: wide
         ? new Vector3(Math.min(limit, left + stack + gap + Math.min(spare, 1.2) + W / 2), 0, 0.2)
-        : new Vector3(0, -1.5, 0.2),
+        : new Vector3(0, -1.8, 0.2),
     }
   }, [size])
 
@@ -204,7 +205,7 @@ function World({ active, onSelect, onNext, labels, reduced }: Props) {
   )
   /** Where a layer rests in the stack. */
   const restAt = (i: number, out: Vector3) => {
-    const up = ((SKILLS.length - 1) / 2 - i) * GAP
+    const up = ((SKILLS.length - 1) / 2 - i) * view.layerGap
     return out.set(view.stack.x, view.stack.y + up * Math.cos(TIP), up * Math.sin(TIP))
   }
   const slots = useRef<(Group | null)[]>([])

@@ -58,12 +58,15 @@ export default function SurfaceHero() {
             <Intro />
           </div>
 
-          <div className="absolute bottom-0 left-0 p-6 pb-24 sm:px-[clamp(2.5rem,5vw,5rem)] min-[1400px]:pb-10">
-            <figure className="mb-5 hidden w-80 lg:[@media(min-height:700px)]:block" aria-hidden>
+          {/* Appears with the first ball, never before the landscape it describes. */}
+          <div
+            className={`absolute bottom-0 left-0 p-6 pb-24 transition-opacity duration-700 sm:px-[clamp(2.5rem,5vw,5rem)] min-[1400px]:pb-10 ${reading ? '' : 'opacity-0'}`}
+          >
+            <figure className="loss-graph mb-5 w-80" aria-hidden>
               <figcaption className="mb-2 font-medium tabular-nums">
                 Model error: {(reading?.loss ?? 1).toFixed(2)}
               </figcaption>
-              <div className="h-36">
+              <div className="loss-graph-plot">
                 <LossCurve reading={reading} />
               </div>
             </figure>

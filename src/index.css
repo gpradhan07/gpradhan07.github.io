@@ -25,7 +25,7 @@
   html {
     color-scheme: light;
     --bar: #1b0a2a;
-    --bar-edge: transparent;
+    --bar-edge: rgb(255 255 255 / 0.3);
   }
   html[data-theme='dark'] {
     color-scheme: dark;
@@ -142,16 +142,221 @@
     text-decoration-thickness: 3px;
     text-underline-offset: 5px;
   }
-  .output-label {
-    position: absolute;
-    white-space: nowrap;
-    transform: translate(clamp(1.5rem, 0.9rem + 2.2vw, 2.3rem), -50%);
-    color: var(--color-muted);
-    transition: color 0.25s;
+  /* The worked example under Experience. One cell is --c wide, so it fits any screen. */
+  /* The error graph on the home screen. It shrinks on short windows and hides only
+     when it would touch the buttons above. The menu bar needs more room below 1400px. */
+  .loss-graph {
+    --rest: 36rem;
+    display: none;
   }
-  .output-label.is-active {
-    color: var(--color-ink);
+  .loss-graph-plot {
+    height: clamp(5rem, 100svh - var(--rest), 9rem);
+  }
+  @media (min-width: 1024px) and (min-height: 660px), (min-width: 1400px) and (min-height: 600px) {
+    .loss-graph {
+      display: block;
+    }
+  }
+  @media (min-width: 1400px) {
+    .loss-graph {
+      --rest: 32.5rem;
+    }
+  }
+  /* The results: dark cards in both themes, so they stand out from everything near them. */
+  .model-card {
+    border-radius: 1.5rem;
+    background: #1b0a2a;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    min-height: 9.5rem;
+    padding: 1.4rem 1.6rem;
+    color: #ffffff;
+    transition:
+      background-color 0.4s,
+      color 0.4s;
+  }
+  [data-theme='dark'] .model-card:not([data-lit]) {
+    background: #212126;
+  }
+  .model-note {
+    opacity: 0.76;
+  }
+  .model-score {
+    font-size: clamp(3.25rem, 4.6vw, 4.5rem);
+    line-height: 1;
+    color: #fde725;
+    transition: color 0.4s;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (min-width: 640px) {
+    .model-card {
+      flex-wrap: nowrap;
+    }
+    /* Room for the full number, so the text stays still while it counts up. */
+    .model-score {
+      flex-shrink: 0;
+      min-width: 2.7em;
+      text-align: right;
+    }
+  }
+  .model-card[data-lit] {
+    background: #fde725;
+    color: #1b0a2a;
+  }
+  .model-card[data-lit] .model-score {
+    color: inherit;
+  }
+  .model-score small {
+    margin-left: 0.06em;
+    font-size: 0.5em;
+  }
+  /* Three phones side by side, the middle one larger. */
+  .phones {
+    --w: min(12.5rem, 30vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phones li {
+    width: calc(var(--w) * 0.86);
+    text-align: center;
+  }
+  .phones li:nth-child(2) {
+    width: var(--w);
+    margin-inline: calc(var(--w) * 0.05);
+  }
+  .phones img {
+    width: 100%;
+    height: auto;
+    border: calc(var(--w) * 0.03) solid #0b0b0d;
+    border-radius: calc(var(--w) * 0.155);
+    background: #0b0b0d;
+    box-shadow:
+      0 0 0 1.5px #56565e,
+      0 14px 34px rgb(0 0 0 / 0.26);
+  }
+  .phones p {
+    margin-top: 1rem;
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+    line-height: 1.25;
+  }
+  .cnn {
+    container-type: inline-size;
+  }
+  /* Below 35rem the diagram breaks into two rows; see plots/network.ts. */
+  .cnn-plot,
+  .calc {
+    max-width: 43rem;
+  }
+  .cnn-plot {
+    height: 492px;
+  }
+  /* Tall enough for the longest step, so nothing below it moves. */
+  .calc {
+    --c: min(2.1rem, 8.6cqw);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 15.5rem;
+    margin-top: 1rem;
+  }
+  @container (min-width: 35rem) {
+    .cnn-plot {
+      height: 280px;
+    }
+    .calc {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1.75rem;
+      min-height: 9.5rem;
+    }
+  }
+  .calc-row {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: clamp(0.4rem, 2cqw, 0.75rem);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--n), auto);
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .calc-card {
+    display: grid;
+    place-items: center;
+    width: var(--c);
+    height: var(--c);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      opacity 0.3s;
+  }
+  .calc-card[data-dim] {
+    opacity: 0.55;
+  }
+  .calc-card[data-big] {
+    --c: min(3.2rem, 13.5cqw);
+    border-radius: 0.8rem;
+    font-size: 1.4rem;
+  }
+  .calc-sign {
+    padding-bottom: 1.75rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  .calc-text {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-scores {
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+  }
+  .calc-scores li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr 2.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    transition: background-color 0.3s;
+  }
+  .calc-scores b {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-scores li[data-won] {
+    background: #fde725;
+    color: #1b0a2a;
     font-weight: 650;
+  }
+  .calc-bar {
+    height: 0.6rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .calc-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
   }
   .skill-label {
     pointer-events: auto;

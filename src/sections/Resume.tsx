@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import Heading from '@/sections/Heading'
-import { CONTACT, JOB, NAME, SKILLS, WHAT_I_DO } from '@/constants/profile'
+import { CONTACT, JOB, NAME, SKILLS } from '@/constants/profile'
 import { usePalette } from '@/lib/theme'
 
 /** Save the PDF as src/assets/resume.pdf and the buttons turn on by themselves. */
@@ -19,10 +19,13 @@ export default function Resume() {
       id="resume"
       className="band grid grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
     >
-      <div>
+      <div className="lg:col-span-2">
         <Heading>Resume</Heading>
-        <p className="text-muted mt-6 max-w-[34ch] text-lg leading-snug">
-          My experience and skills, ready to save or print.
+      </div>
+      <div>
+        <p className="display max-w-[15ch] text-[clamp(1.7rem,3.3vw,3.25rem)]">My career so far, on a single page.</p>
+        <p className="text-muted mt-5 max-w-[40ch] text-lg leading-snug">
+          A PDF to read, save or print. Last updated in December 2026.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 text-lg">
           {PDF ? (
@@ -153,7 +156,7 @@ function Sheet() {
                 {MONTHS[MONTH - 1]} {YEAR} to present
               </span>
             </p>
-            <p className="text-muted mt-1">{WHAT_I_DO.map(([title]) => title).join(', ')}</p>
+            <p className="text-muted mt-1">{JOB.areas}</p>
           </motion.div>
           <motion.p variants={line} className="mt-5 font-semibold">
             Skills
@@ -164,7 +167,7 @@ function Sheet() {
                 className="size-2.5 shrink-0 rounded-full"
                 style={{ background: shade(0.1 + (i / (SKILLS.length - 1)) * 0.85) }}
               />
-              <span className="w-[6.3rem] shrink-0">{group}</span>
+              <span className="w-[6.9rem] shrink-0 sm:w-[7.6rem]">{group}</span>
               <span className="text-muted min-w-0">{resume.join(', ')}</span>
             </motion.p>
           ))}

@@ -1,8 +1,7 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import Heading from '@/sections/Heading'
-import NextWord from '@/plots/NextWord'
-import { SKILLS } from '@/constants/profile'
+import { EXPLORING, SKILLS } from '@/constants/profile'
 
 const SkillScene = lazy(() => import('@/three/SkillScene'))
 
@@ -23,9 +22,9 @@ export default function Skills() {
   return (
     <section id="skills" className="band">
       <Heading>Skills</Heading>
-      <div className="mt-6 grid items-center gap-x-8 gap-y-10 xl:grid-cols-[1fr_22rem]">
+      <div className="mt-6">
         {WEBGL && (
-          <div className="relative -mx-6 h-[27.5rem] sm:mx-0 md:h-[clamp(360px,60svh,600px)]">
+          <div className="relative -mx-6 h-[31.75rem] sm:mx-0 md:h-[clamp(420px,72svh,640px)]">
             <Suspense fallback={null}>
               <SkillScene
                 active={active}
@@ -69,9 +68,11 @@ export default function Skills() {
             </div>
           ))}
         </div>
-        <div className="max-w-md">
-          <NextWord />
-        </div>
+        {EXPLORING.length > 0 && (
+          <p className="mt-6 text-center text-lg">
+            <span className="text-muted">Currently exploring:</span> {EXPLORING.join(', ')}
+          </p>
+        )}
       </div>
     </section>
   )

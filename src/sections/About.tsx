@@ -1,8 +1,12 @@
 import { useMemo, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { LuCpu, LuHandshake, LuMic, LuSlidersHorizontal } from 'react-icons/lu'
 import Fit from '@/plots/Fit'
 import Heading from '@/sections/Heading'
-import { FACTS, INTRO, MISSION, WHAT_I_DO } from '@/constants/profile'
+import { FACTS, HOW_I_WORK, INTRO, MISSION } from '@/constants/profile'
+
+/** In the order of HOW_I_WORK. */
+const ICONS = [LuMic, LuSlidersHorizontal, LuCpu, LuHandshake]
 
 /** Stable pseudo-random in [-1, 1], so re-renders never reshuffle the letters. */
 const noise = (n: number) => {
@@ -66,14 +70,21 @@ export default function About() {
         </dl>
       </div>
       <Fit clean={scrollYProgress} reduced={reduced} />
-      <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-2 xl:grid-cols-4">
-        {WHAT_I_DO.map(([title, text]) => (
-          <li key={title} className="border-ink/25 border-t pt-4">
-            <h4 className="text-xl font-semibold">{title}</h4>
-            <p className="text-muted mt-2 leading-relaxed">{text}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="lg:col-span-2">
+        <h3 className="display text-[clamp(1.5rem,2.4vw,2.1rem)]">How I work</h3>
+        <ul className="mt-6 grid gap-x-10 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+          {HOW_I_WORK.map(([title, text], i) => {
+            const Icon = ICONS[i]
+            return (
+              <li key={title} className="border-ink/25 border-t pt-6">
+                <Icon className="size-8" strokeWidth={1.75} aria-hidden />
+                <h4 className="mt-4 text-xl font-semibold">{title}</h4>
+                <p className="text-muted mt-2 leading-relaxed text-pretty">{text}</p>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </section>
   )
 }
