@@ -274,11 +274,11 @@ export const PROJECTS: {
     ],
   },
   {
-    name: 'Pocket Assistant',
+    name: 'Chip Code Assistant',
     where: 'LLM fine-tuning',
     summary:
-      'A small language model, fine-tuned to turn a plain sentence into a phone action and shrunk to run with no internet.',
-    tools: ['Hugging Face', 'LoRA', 'Quantization'],
+      'A small language model, fine-tuned to turn a plain description of a circuit into Verilog, the language used to design chips. A simulator runs each answer to check that the circuit works.',
+    tools: ['Hugging Face', 'QLoRA', 'Verilog'],
     url: '',
   },
   {
